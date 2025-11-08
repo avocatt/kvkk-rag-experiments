@@ -1,0 +1,55 @@
+experiment_name: baseline_experiment
+description: Baseline RAG experiment with default parameters for KVKK legal text
+
+document:
+  data_dir: data
+  file_pattern: "*.pdf"
+
+chunking:
+  strategy: recursive  # Options: character, recursive, semantic
+  chunk_size: 512
+  chunk_overlap: 50
+  semantic_threshold: 0.7
+
+embedding:
+  model_name: intfloat/multilingual-e5-base  # Start with multilingual
+  quantization: fp32  # Options: fp32, fp16, int8
+  batch_size: 32
+  max_length: 512
+  normalize_embeddings: true
+
+vector_store:
+  store_type: faiss  # Options: faiss, chroma
+  persist_dir: vector_stores
+  index_type: Flat
+  collection_name: kvkk_docs
+
+retrieval:
+  strategy: basic  # Options: basic, multi_query, compression, rerank, hybrid, parent_document
+  top_k: 5
+  num_queries: 3
+  initial_k: 10
+  rerank_top_k: 20
+  alpha: 0.5
+
+llm:
+  model: llama3:8b  # Options: llama3:8b, llama3.1:8b, mistral:7b, qwen2.5:7b
+  quantization: null  # Use Ollama's default quantization
+  temperature: 0.0
+  max_tokens: 1024
+  top_p: 0.9
+
+baseline:
+  enabled: false  # Disabled: Document (51k chars) exceeds Llama 3's ~8k token context window
+  full_context: true
+
+evaluation:
+  test_questions_file: evaluation/questions.yaml
+  output_dir: experiments/results
+  compute_retrieval_metrics: true
+  compute_answer_similarity: true
+  manual_quality_scoring: true
+  track_latency: true
+  track_memory: true
+
+random_seed: 42

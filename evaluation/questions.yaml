@@ -1,0 +1,52 @@
+# Test questions for KVKK RAG evaluation
+#
+# Add your own questions here to evaluate the pipeline
+# Each question should have:
+#   - question: The question text
+#   - expected_keywords: List of keywords that should appear in good answers
+#   - category: Question category (for analysis)
+
+questions:
+  # Definition questions
+  - question: "KVKK nedir?"
+    expected_keywords: ["kişisel veri", "koruma", "kanun", "düzenle"]
+    category: "definition"
+
+  - question: "KVKK kapsamında kişisel veri ne demektir?"
+    expected_keywords: ["kimliği", "belirli", "belirlenebilir", "gerçek kişi"]
+    category: "definition"
+
+  - question: "Veri sorumlusu kimdir?"
+    expected_keywords: ["kişisel veri", "işleme", "amaçları", "belirle"]
+    category: "definition"
+
+  - question: "Veri işleyen kimdir?"
+    expected_keywords: ["veri sorumlusu", "adına", "kişisel veri", "işle"]
+    category: "definition"
+
+  # Legal requirements
+  - question: "Kişisel verilerin işlenme şartları nelerdir?"
+    expected_keywords: ["rıza", "kanun", "hukuki", "zorunlu"]
+    category: "requirements"
+
+  - question: "Veri sorumlusunun aydınlatma yükümlülüğü nedir?"
+    expected_keywords: ["kimlik", "amaç", "aktarım", "hak", "bilgi"]
+    category: "obligations"
+
+  - question: "Kişisel verilerin saklanma süresi ne kadardır?"
+    expected_keywords: ["işlenme", "amaç", "gerekli", "süre", "imha"]
+    category: "requirements"
+
+  # Rights
+  - question: "İlgili kişinin hakları nelerdir?"
+    expected_keywords: ["bilgi", "düzeltme", "silme", "itiraz", "taşınabilirlik"]
+    category: "rights"
+
+  - question: "Veri güvenliği için ne gibi tedbirler alınmalıdır?"
+    expected_keywords: ["teknik", "idari", "hukuka", "aykırı", "koruma"]
+    category: "security"
+
+  # Compliance
+  - question: "Veri ihlali durumunda ne yapılmalıdır?"
+    expected_keywords: ["bildiri", "kurul", "ilgili kişi", "gecikmeksizin"]
+    category: "compliance"
